@@ -60,7 +60,7 @@ export const events: eventsProp[] = [
     image: "/event5.png",
     title: "Digital Marketing Workshop",
     slug: "digital-marketing-workshop",
-    location: "Business Center, Chicago",
+    location: "Business Center east, Chicago",
     date: "September 22, 2026",
     time: "10:00 AM",
   },
