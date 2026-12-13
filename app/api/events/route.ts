@@ -1,6 +1,12 @@
 import connectToDatabase from "@/lib/mongodb";
 import { NextRequest, NextResponse } from "next/server";
 import { Event } from "@/database/event.model";
+import {
+  v2 as cloudinary,
+  UploadApiErrorResponse,
+  UploadApiResponse,
+} from "cloudinary";
+import { resolve } from "path";
 
 export async function POST(req: NextRequest) {
   try {
@@ -17,6 +23,32 @@ export async function POST(req: NextRequest) {
         { status: 400 },
       );
     }
+
+    //     const file = formData.get("image") as File;
+    //     if (!file) {
+    //       return NextResponse.json(
+    //         { message: "Image File Is required" },
+    //         { status: 400 },
+    //       );
+    //     }
+
+    //     const arrayBuffer = await file.arrayBuffer();
+    //     const buffer = Buffer.from(arrayBuffer);
+
+    //     const uploadResult = await new Promise((res, rej) => {
+    //       cloudinary.uploader
+    //         .upload_stream(
+    //           { resource_type: "image", folder: "devEvent" },
+    //           (error, result: any) => {
+    //             if (error) return rej(error);
+    //             resolve(result);
+    //           },
+    //         )
+    //         .end(buffer);
+    //     });
+
+    //     event.image = (uploadResult as { secure_Url: string }).secure_Url;
+
     const createEvent = await Event.create(event);
     return NextResponse.json(
       { message: "Event Created Successfully", event: createEvent },
