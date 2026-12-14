@@ -70,10 +70,10 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   try {
     await connectToDatabase();
-    const event = await Event.find().sort({ createdAt: -1 });
+    const events = await Event.find().sort({ createdAt: -1 });
 
     return NextResponse.json(
-      { message: "Event Fetched Successfully" },
+      { message: "Event Fetched Successfully", events: events },
       { status: 200 },
     );
   } catch (e) {

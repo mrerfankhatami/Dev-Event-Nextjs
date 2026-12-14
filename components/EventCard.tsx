@@ -13,13 +13,13 @@ interface props {
 function EventCard({ title, image, slug, location, date, time }: props) {
   return (
     <Link href={`/Events/${slug}`} id="event-card">
-      <Image
+      {/* <Image
         src={image}
         alt={title}
         width={410}
         height={300}
         className="poster"
-      />
+      /> */}
       <p className="title">{title}</p>
       <div className="flex flex-row gap-2 ">
         <Image src={"/mode.svg"} alt="location logo" width={14} height={14} />
