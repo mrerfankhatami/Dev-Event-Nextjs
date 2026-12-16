@@ -1,9 +1,17 @@
 import EventCard from "@/components/EventCard";
 import ExploreBtn from "@/components/ExploreBtn";
+import { EventAttrs } from "@/database";
+import { cacheLife } from "next/cache";
 import { title } from "process";
-import { events, eventsProp } from "./Mock/Constant";
 
-function page() {
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+
+const page = async () => {
+  "use cache";
+  cacheLife("minutes");
+  const response = await fetch(`${baseUrl}/api/events`);
+  const { events } = await response.json();
+  console.log(events);
   return (
     <section>
       <h1 className="text-center">
@@ -19,15 +27,17 @@ function page() {
         <h3>Featured Events</h3>
 
         <ul className="events">
-          {events.map((event) => (
-            <li key={event.title}>
-              <EventCard {...event} />
-            </li>
-          ))}
+          {events &&
+            events.length > 0 &&
+            events.map((event: EventAttrs) => (
+              <li key={event.title}>
+                <EventCard {...event} />
+              </li>
+            ))}
         </ul>
       </div>
     </section>
   );
-}
+};
 
 export default page;
