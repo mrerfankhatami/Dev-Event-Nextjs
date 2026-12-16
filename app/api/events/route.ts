@@ -25,6 +25,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    let tags = JSON.parse(formData.get("tags") as string);
+    let agenda = JSON.parse(formData.get("agenda") as string);
+
     //     const file = formData.get("image") as File;
     //     if (!file) {
     //       return NextResponse.json(
@@ -50,7 +53,11 @@ export async function POST(req: NextRequest) {
 
     //     event.image = (uploadResult as { secure_Url: string }).secure_Url;
 
-    const createEvent = await Event.create(event);
+    const createEvent = await Event.create({
+      ...event,
+      tags: tags,
+      agenda: agenda,
+    });
     return NextResponse.json(
       { message: "Event Created Successfully", event: createEvent },
       { status: 201 },

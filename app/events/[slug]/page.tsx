@@ -1,4 +1,7 @@
 import BookingEvent from "@/components/BookingEvent";
+import EventCard from "@/components/EventCard";
+import { EventAttrs } from "@/database";
+import { getSimilarEventBySlug } from "@/lib/actions/event.action";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -40,12 +43,15 @@ const EventTag = ({ tags }: { tags: string[] }) => (
 );
 
 const booking = 10;
+
 const EventDetailPage = async ({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
+
+  const similarEvent: EventAttrs[] = await getSimilarEventBySlug(slug);
 
   const request = await fetch(`${baseUrl}/api/events/${slug}`);
   const {
@@ -115,6 +121,15 @@ const EventDetailPage = async ({
                 alt="calender"
                 label={audience}
               />
+
+              <EventAgenda agendaItems={agenda} />
+
+              <section className="flex-col-gap-2 m-4">
+                <h3>About The Organizer</h3>
+                <p>{organizer}</p>
+              </section>
+
+              <EventTag tags={tags} />
             </section>
           </div>
 
@@ -133,16 +148,20 @@ const EventDetailPage = async ({
             </div>
           </aside>
         </div>
+
+        <div className="flex-w-full flex-col gap-4 pt-20 ">
+          <h2>Similar Events</h2>
+          <div className="events">
+            {similarEvent.length > 0 ? (
+              similarEvent.map((event: EventAttrs) => {
+                return <EventCard key={event.slug} {...event} />;
+              })
+            ) : (
+              <p> no event was fetched</p>
+            )}
+          </div>
+        </div>
       </section>
-
-      <EventAgenda agendaItems={agenda} />
-
-      <section className="flex-col-gap-2 m-4">
-        <h3>About The Organizer</h3>
-        <p>{organizer}</p>
-      </section>
-
-      <EventTag tags={tags} />
     </div>
   );
 };

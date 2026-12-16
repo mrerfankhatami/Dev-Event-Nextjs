@@ -1,12 +1,14 @@
 import EventCard from "@/components/EventCard";
 import ExploreBtn from "@/components/ExploreBtn";
 import { EventAttrs } from "@/database";
+import { cacheLife } from "next/cache";
 import { title } from "process";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
 const page = async () => {
   "use cache";
+  cacheLife("minutes");
   const response = await fetch(`${baseUrl}/api/events`);
   const { events } = await response.json();
   console.log(events);
