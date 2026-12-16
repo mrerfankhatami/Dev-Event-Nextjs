@@ -2,6 +2,7 @@ import BookingEvent from "@/components/BookingEvent";
 import EventCard from "@/components/EventCard";
 import { EventAttrs } from "@/database";
 import { getSimilarEventBySlug } from "@/lib/actions/event.action";
+import { cacheLife } from "next/cache";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -49,6 +50,8 @@ const EventDetailPage = async ({
 }: {
   params: Promise<{ slug: string }>;
 }) => {
+  "use cache";
+  cacheLife("hours");
   const { slug } = await params;
 
   const similarEvent: EventAttrs[] = await getSimilarEventBySlug(slug);
@@ -56,6 +59,7 @@ const EventDetailPage = async ({
   const request = await fetch(`${baseUrl}/api/events/${slug}`);
   const {
     event: {
+      id,
       description,
       image,
       overview,
@@ -144,7 +148,7 @@ const EventDetailPage = async ({
               ) : (
                 <p className="text-sm">Be the first to book your spot</p>
               )}
-              <BookingEvent />
+              <BookingEvent eventId={id} slug={slug} />
             </div>
           </aside>
         </div>
